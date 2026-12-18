@@ -4,108 +4,710 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080808">
+<meta name="theme-color" content="#11100f">
+<meta name="description" content="وب سایت رسمی احسان بااوج، خواننده و ترانه سرا">
 <title>EHSAN BAOJ | Official Website</title>
-<meta name="description" content="وب‌سایت رسمی احسان باوج؛ خواننده و ترانه‌سرای ایرانی">
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
+:root{
+--bg:#11100f;
+--surface:#191714;
+--surface2:#211d18;
+--cream:#e9dfd1;
+--gold:#b79a72;
+--muted:#a79a8b;
+--line:rgba(222,203,177,.18);
+}
+
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:#080808;color:#f5f2ee;font-family:'Vazirmatn',sans-serif}
+
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+
+body{
+background:var(--bg);
+color:var(--cream);
+font-family:'Vazirmatn',sans-serif;
+line-height:1.9;
+}
+
+body:before{
+content:"";
+position:fixed;
+inset:0;
+pointer-events:none;
+z-index:20;
+opacity:.10;
+background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+}
+
 a{color:inherit;text-decoration:none}
-.hero{min-height:100vh;position:relative;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#292323 0%,#111 42%,#050505 100%)}
-.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080808 0%,transparent 50%,#08080866 100%)}
-.hero-content{position:relative;z-index:1;padding:30px}
-.monogram{width:110px;height:110px;border:1px solid #a58a70;border-radius:50%;display:grid;place-items:center;margin:0 auto 28px;font-size:35px;letter-spacing:4px;color:#d7b99a}
-.hero h1{font-family:Georgia,serif;font-size:clamp(42px,9vw,88px);letter-spacing:5px;direction:ltr;font-weight:400}
-.hero p{color:#b9aaa0;font-size:13px;letter-spacing:3px;margin-top:16px}
-.hero .line{width:55px;height:1px;background:#a58a70;margin:28px auto}
-.instagram{position:absolute;bottom:34px;left:0;right:0;text-align:center;font-size:12px;letter-spacing:3px;color:#c8b6a5;direction:ltr}
-nav{position:sticky;top:0;z-index:5;background:#080808ed;border-bottom:1px solid #24201d;display:flex;justify-content:center;gap:35px;padding:18px 10px;flex-wrap:wrap}
-nav a{font-size:12px;color:#bdb4ac;transition:.3s}
-nav a:hover{color:#d7b99a}
-section{padding:90px 22px;max-width:1050px;margin:auto}
-.section-title{text-align:center;font-size:25px;font-weight:400;margin-bottom:12px}
-.section-sub{text-align:center;color:#82776e;font-size:11px;letter-spacing:3px;margin-bottom:45px;direction:ltr}
-.songs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.song{border:1px solid #282321;background:linear-gradient(145deg,#171413,#0d0c0c);padding:24px;display:flex;align-items:center;justify-content:space-between;transition:.3s}
-.song:hover{border-color:#94765c;transform:translateY(-3px)}
-.song h3{font-size:15px;font-weight:500}
-.song small{display:block;color:#83766c;font-size:10px;margin-top:7px}
-.play{width:37px;height:37px;border:1px solid #8e755e;border-radius:50%;display:grid;place-items:center;color:#d3b69a;font-size:13px}
-.bio{max-width:700px;margin:auto;text-align:center;color:#b5aaa1;font-size:14px;line-height:2.5}
-.bio strong{color:#e3c6a7;font-weight:500}
-.upcoming{text-align:center;border:1px solid #292321;padding:55px 20px;background:linear-gradient(135deg,#171312,#090909)}
-.upcoming h3{font-size:23px;font-weight:400;margin-bottom:12px}
-.upcoming p{font-size:12px;color:#9c8d81}
-.contact{text-align:center}
-.contact a{display:inline-block;border:1px solid #8e755e;padding:12px 30px;margin-top:20px;font-size:12px;direction:ltr}
-footer{border-top:1px solid #24201d;text-align:center;padding:28px 15px;color:#71665e;font-size:10px;letter-spacing:2px;direction:ltr}
-@media(max-width:600px){nav{gap:18px}section{padding:65px 18px}.hero h1{letter-spacing:2px}}
+
+.en{
+font-family:'DM Serif Display',Georgia,serif;
+direction:ltr;
+letter-spacing:2px;
+}
+
+/* HEADER */
+
+header{
+height:76px;
+padding:0 7%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:sticky;
+top:0;
+z-index:10;
+background:rgba(17,16,15,.95);
+border-bottom:1px solid var(--line);
+backdrop-filter:blur(12px);
+}
+
+.logo{
+font:22px 'DM Serif Display',serif;
+direction:ltr;
+letter-spacing:3px;
+}
+
+.logo span{color:var(--gold)}
+
+nav{
+display:flex;
+gap:27px;
+}
+
+nav a{
+font-size:11px;
+color:var(--muted);
+transition:.3s;
+}
+
+nav a:hover{color:var(--gold)}
+
+/* HERO */
+
+.hero{
+min-height:88vh;
+display:grid;
+grid-template-columns:1fr 1fr;
+align-items:center;
+gap:45px;
+padding:75px 10%;
+position:relative;
+overflow:hidden;
+background:radial-gradient(ellipse at 20% 50%,#30271f,#171513 40%,#11100f 75%);
+}
+
+.hero:after{
+content:"EB";
+position:absolute;
+left:-3%;
+bottom:-20%;
+font:clamp(250px,40vw,550px)/1 'DM Serif Display',serif;
+color:rgba(218,194,163,.035);
+pointer-events:none;
+}
+
+.hero-content{z-index:1}
+
+.eyebrow{
+color:var(--gold);
+font-size:10px;
+letter-spacing:4px;
+direction:ltr;
+margin-bottom:25px;
+}
+
+.hero h1{
+font:clamp(65px,9vw,115px)/.95 'DM Serif Display',serif;
+direction:ltr;
+text-align:right;
+letter-spacing:2px;
+}
+
+.hero-line{
+width:70px;
+height:1px;
+background:var(--gold);
+margin:30px 0 22px auto;
+}
+
+.hero p{
+color:#c0b3a4;
+font-size:14px;
+max-width:440px;
+}
+
+.actions{
+display:flex;
+gap:12px;
+margin-top:32px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:10px 22px;
+border:1px solid var(--gold);
+font-size:11px;
+transition:.3s;
+}
+
+.btn.main{
+background:var(--gold);
+color:#171310;
+}
+
+.btn:hover{
+background:var(--cream);
+color:#171310;
+}
+
+.hero-visual{
+height:520px;
+border:1px solid var(--line);
+background:linear-gradient(145deg,#29221c,#100f0e);
+display:flex;
+justify-content:center;
+align-items:center;
+position:relative;
+overflow:hidden;
+}
+
+.hero-visual:before,
+.hero-visual:after{
+content:"";
+position:absolute;
+width:75%;
+aspect-ratio:1;
+border:1px solid rgba(183,154,114,.3);
+border-radius:50%;
+}
+
+.hero-visual:after{width:55%;}
+
+.monogram{
+font:150px 'DM Serif Display',serif;
+color:rgba(231,215,194,.15);
+direction:ltr;
+z-index:1;
+}
+
+.visual-caption{
+position:absolute;
+bottom:20px;
+right:20px;
+font-size:10px;
+letter-spacing:3px;
+color:var(--muted);
+direction:ltr;
+}
+
+/* GENERAL SECTIONS */
+
+section{
+max-width:1400px;
+margin:auto;
+padding:100px 10%;
+}
+
+.section-heading{
+display:flex;
+justify-content:space-between;
+align-items:end;
+gap:20px;
+border-bottom:1px solid var(--line);
+padding-bottom:20px;
+margin-bottom:40px;
+}
+
+.section-heading h2{
+font-size:30px;
+font-weight:400;
+}
+
+.section-heading span{
+color:var(--gold);
+font-size:11px;
+}
+
+.description{
+max-width:780px;
+font-size:14px;
+line-height:2.6;
+color:#bdb1a4;
+}
+
+/* ARTIST ANATOMY */
+
+.anatomy{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:15px;
+margin-top:35px;
+}
+
+.organ{
+min-height:220px;
+padding:25px;
+border:1px solid var(--line);
+background:linear-gradient(145deg,#211d18,#151310);
+transition:.3s;
+}
+
+.organ:hover{
+transform:translateY(-5px);
+border-color:var(--gold);
+}
+
+.organ .num{
+font:35px 'DM Serif Display',serif;
+color:rgba(183,154,114,.6);
+}
+
+.organ h3{
+font-size:18px;
+font-weight:500;
+margin:8px 0;
+}
+
+.organ small{
+color:var(--gold);
+font-size:10px;
+letter-spacing:2px;
+}
+
+.organ p{
+font-size:12px;
+color:var(--muted);
+margin-top:12px;
+}
+
+/* MUSIC */
+
+.music-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:13px;
+}
+
+.song{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:22px;
+border:1px solid var(--line);
+background:var(--surface);
+transition:.3s;
+}
+
+.song:hover{
+border-color:var(--gold);
+background:var(--surface2);
+}
+
+.song h3{font-size:16px;font-weight:400}
+
+.song small{
+display:block;
+font-size:9px;
+color:var(--muted);
+direction:ltr;
+letter-spacing:2px;
+}
+
+.song-number{
+font:26px 'DM Serif Display',serif;
+color:var(--gold);
+direction:ltr;
+}
+
+/* STORY */
+
+.story-box{
+padding:35px;
+border-right:2px solid var(--gold);
+background:linear-gradient(90deg,transparent,#211b15);
+font-size:14px;
+line-height:2.5;
+color:#c6b8a8;
+}
+
+.timeline{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+margin-top:40px;
+}
+
+.timeline-item{
+border-top:1px solid var(--gold);
+padding-top:18px;
+}
+
+.timeline-item strong{
+display:block;
+font:32px 'DM Serif Display',serif;
+color:var(--gold);
+direction:ltr;
+}
+
+.timeline-item p{
+font-size:12px;
+color:var(--muted);
+margin-top:10px;
+}
+
+/* CONTACT */
+
+.contact{
+text-align:center;
+padding:55px 20px;
+border:1px solid var(--line);
+background:radial-gradient(ellipse at center,#282119,#151311);
+}
+
+.contact h2{
+font-size:30px;
+font-weight:400;
+}
+
+.contact p{
+font-size:12px;
+color:var(--muted);
+margin:12px 0 25px;
+}
+
+.instagram{
+display:inline-block;
+padding:11px 26px;
+border:1px solid var(--gold);
+font:13px 'DM Serif Display',serif;
+direction:ltr;
+letter-spacing:2px;
+transition:.3s;
+}
+
+.instagram:hover{
+background:var(--gold);
+color:#171310;
+}
+
+/* FOOTER */
+
+footer{
+border-top:1px solid var(--line);
+padding:28px 7%;
+display:flex;
+justify-content:space-between;
+gap:15px;
+flex-wrap:wrap;
+color:#817568;
+font-size:10px;
+direction:ltr;
+}
+
+/* MOBILE */
+
+@media(max-width:800px){
+
+header{
+height:auto;
+padding:15px 5%;
+flex-direction:column;
+gap:12px;
+}
+
+nav{
+width:100%;
+justify-content:space-between;
+gap:7px;
+}
+
+nav a{font-size:10px}
+
+.hero{
+grid-template-columns:1fr;
+padding:65px 7%;
+text-align:center;
+}
+
+.hero h1{text-align:center}
+
+.eyebrow{margin-bottom:20px}
+
+.hero-line{margin:25px auto}
+
+.hero p{margin:auto}
+
+.actions{justify-content:center}
+
+.hero-visual{
+height:390px;
+max-width:500px;
+width:100%;
+margin:auto;
+}
+
+section{padding:75px 7%}
+
+.anatomy{grid-template-columns:repeat(2,1fr)}
+
+.timeline{grid-template-columns:1fr 1fr}
+}
+
+@media(max-width:520px){
+
+.logo{font-size:19px}
+
+.hero h1{font-size:62px}
+
+.hero-visual{height:320px}
+
+.monogram{font-size:110px}
+
+.anatomy,.music-grid,.timeline{
+grid-template-columns:1fr;
+}
+
+.organ{min-height:180px}
+
+.section-heading{
+flex-direction:column;
+align-items:flex-start;
+gap:5px;
+}
+
+.story-box{padding:25px 20px}
+
+section{padding:65px 6%}
+}
 </style>
 </head>
+
 <body>
 
-<header class="hero">
-  <div class="hero-content">
-    <div class="monogram">EB</div>
-    <h1>EHSAN BAOJ</h1>
-    <div class="line"></div>
-    <p>خواننده، ترانه‌سرا و هنرمند</p>
-  </div>
-  <a class="instagram" href="https://instagram.com/ehsan_baoj" target="_blank">@EHSAN_BAOJ</a>
-</header>
+<header>
+<a href="#home" class="logo">EHSAN <span>BAOJ</span></a>
 
 <nav>
-  <a href="#music">آرشیو آثار</a>
-  <a href="#about">درباره من</a>
-  <a href="#upcoming">به‌زودی</a>
-  <a href="#contact">ارتباط</a>
+<a href="#identity">هویت هنری</a>
+<a href="#music">آثار</a>
+<a href="#story">داستان من</a>
+<a href="#contact">ارتباط</a>
 </nav>
+</header>
+
+<main>
+
+<!-- HERO -->
+
+<div class="hero" id="home">
+
+<div class="hero-content">
+
+<div class="eyebrow">
+THE ARTIST · THE HUMAN · THE SOUND
+</div>
+
+<h1>EHSAN<br>BAOJ</h1>
+
+<div class="hero-line"></div>
+
+<p>
+اینجا جهان موسیقی، فکر و احساس من است.
+هر صدا داستانی دارد و هر داستان، بخشی از من است.
+</p>
+
+<div class="actions">
+<a href="#music" class="btn main">آرشیو موسیقی</a>
+<a href="#identity" class="btn">جهان هنری من</a>
+</div>
+
+</div>
+
+<div class="hero-visual">
+<div class="monogram">EB</div>
+<div class="visual-caption">OFFICIAL ARTIST WEBSITE</div>
+</div>
+
+</div>
+
+<!-- IDENTITY -->
+
+<section id="identity">
+
+<div class="section-heading">
+<h2>کالبد یک هنرمند</h2>
+<span class="en">THE ANATOMY OF AN ARTIST</span>
+</div>
+
+<p class="description">
+یک هنرمند فقط صدایی نیست که شنیده می‌شود.
+او مجموعه‌ای از اندیشه، احساس، تجربه، خلاقیت و هویت است.
+این‌ها بخش‌های مختلف جهان هنری احسان بااوج هستند.
+</p>
+
+<div class="anatomy">
+
+<article class="organ">
+<div class="num">01</div>
+<h3>مغز متفکر</h3>
+<small>THE MIND · WRITING</small>
+<p>ترانه‌نویسی، ایده‌پردازی، کلمات و داستان‌هایی که در ذهن شکل می‌گیرند.</p>
+</article>
+
+<article class="organ">
+<div class="num">02</div>
+<h3>حنجره و صدا</h3>
+<small>THE VOICE · VOCALS</small>
+<p>رنگ صدا، لحن، اجرا و آوایی که احساس کلمات را زنده می‌کند.</p>
+</article>
+
+<article class="organ">
+<div class="num">03</div>
+<h3>قلب تپنده</h3>
+<small>THE HEART · EMOTION</small>
+<p>عشق، دلتنگی، خاطرات و احساساتی که در موسیقی جریان دارند.</p>
+</article>
+
+<article class="organ">
+<div class="num">04</div>
+<h3>چهره و استایل</h3>
+<small>THE IDENTITY · STYLE</small>
+<p>هویت بصری، پوشش، شخصیت و امضای هنری یک خواننده.</p>
+</article>
+
+<article class="organ">
+<div class="num">05</div>
+<h3>دست‌های خلاق</h3>
+<small>THE HANDS · CREATION</small>
+<p>خلق ملودی، ساخت موسیقی و تبدیل ایده به یک اثر شنیدنی.</p>
+</article>
+
+<article class="organ">
+<div class="num">06</div>
+<h3>روح صحنه</h3>
+<small>THE STAGE · PERFORMANCE</small>
+<p>اجرا، ارتباط با مخاطب و لحظه‌ای که موسیقی به زندگی می‌رسد.</p>
+</article>
+
+</div>
+</section>
+
+<!-- MUSIC -->
 
 <section id="music">
-  <h2 class="section-title">آرشیو موسیقی</h2>
-  <p class="section-sub">MUSIC ARCHIVE</p>
-  <div class="songs">
-    <div class="song"><div><h3>یادته می‌گفتی</h3><small>SINGLE</small></div><span class="play">▶</span></div>
-    <div class="song"><div><h3>کجایی تو</h3><small>SINGLE</small></div><span class="play">▶</span></div>
-    <div class="song"><div><h3>گل من</h3><small>SINGLE</small></div><span class="play">▶</span></div>
-    <div class="song"><div><h3>بی‌معرفت</h3><small>SINGLE</small></div><span class="play">▶</span></div>
-    <div class="song"><div><h3>خسته شدم</h3><small>SINGLE</small></div><span class="play">▶</span></div>
-  </div>
+
+<div class="section-heading">
+<h2>آرشیو موسیقی</h2>
+<span class="en">THE MUSIC ARCHIVE</span>
+</div>
+
+<p class="description" style="margin-bottom:30px">
+هر قطعه، بخشی از یک مسیر است؛ مجموعه‌ای از تجربه‌ها و احساسات که در قالب موسیقی ثبت شده‌اند.
+</p>
+
+<div class="music-grid">
+
+<div class="song">
+<div><h3>کجایی تو</h3><small>SINGLE</small></div>
+<span class="song-number">01</span>
+</div>
+
+<div class="song">
+<div><h3>یادته می‌گفتی</h3><small>SINGLE</small></div>
+<span class="song-number">02</span>
+</div>
+
+<div class="song">
+<div><h3>گل من</h3><small>SINGLE</small></div>
+<span class="song-number">03</span>
+</div>
+
+<div class="song">
+<div><h3>بی‌معرفت</h3><small>SINGLE</small></div>
+<span class="song-number">04</span>
+</div>
+
+<div class="song">
+<div><h3>خسته شدم</h3><small>SINGLE</small></div>
+<span class="song-number">05</span>
+</div>
+
+</div>
+
 </section>
 
-<section id="about">
-  <h2 class="section-title">درباره احسان باوج</h2>
-  <p class="section-sub">ABOUT THE ARTIST</p>
-  <div class="bio">
-    <strong>احسان باوج</strong>، خواننده و ترانه‌سرای ایرانی، متولد ۱۱ آبان ۱۳۷۳ در تهران است.
-    <br>
-    فعالیت موسیقی خود را با سبک‌های رپ و R&B آغاز کرد و به‌مرور مسیر هنری‌اش را به سمت موسیقی پاپ و فضایی احساسی‌تر گسترش داد.
-    <br>
-    انتشار رسمی آثارش از سال ۱۳۹۴ آغاز شد و از سال ۱۴۰۱ با تمرکز بیشتری مسیر پاپ را دنبال کرد.
-    <br>
-    موسیقی برای او راهی برای روایت احساسات، خاطرات و تجربه‌های انسانی است.
-  </div>
+<!-- STORY -->
+
+<section id="story">
+
+<div class="section-heading">
+<h2>داستان احسان بااوج</h2>
+<span class="en">THE ARTIST'S JOURNEY</span>
+</div>
+
+<div class="story-box">
+احسان بااوج، خواننده و ترانه‌سرای ایرانی، متولد ۱۱ آبان ۱۳۷۳ در تهران است.
+
+مسیر موسیقی او با تجربه سبک‌های رپ و R&B آغاز شد و در ادامه به سمت موسیقی پاپ و روایت‌های احساسی حرکت کرد.
+
+برای او موسیقی راهی برای بیان احساسات، تجربه‌ها و داستان‌هایی است که گاهی کلمات به‌تنهایی توان گفتنشان را ندارند.
+</div>
+
+<div class="timeline">
+
+<div class="timeline-item">
+<strong>1394</strong>
+<p>آغاز انتشار رسمی آثار موسیقی</p>
+</div>
+
+<div class="timeline-item">
+<strong>1401</strong>
+<p>تمرکز بر مسیر موسیقی پاپ</p>
+</div>
+
+<div class="timeline-item">
+<strong>NOW</strong>
+<p>ادامه مسیر هنری و خلق آثار جدید</p>
+</div>
+
+</div>
+
 </section>
 
-<section id="upcoming">
-  <h2 class="section-title">آثار آینده</h2>
-  <p class="section-sub">COMING SOON</p>
-  <div class="upcoming">
-    <h3>داستان ادامه دارد...</h3>
-    <p>آثار جدید EHSAN BAOJ به‌زودی منتشر می‌شوند.</p>
-  </div>
+<!-- CONTACT -->
+
+<section id="contact">
+
+<div class="contact">
+
+<h2>این داستان ادامه دارد...</h2>
+
+<p>
+برای دنبال‌کردن آثار، خبرها و مسیر هنری من همراه باش.
+</p>
+
+<a class="instagram"
+href="https://instagram.com/ehsan_baoj"
+target="_blank"
+rel="noopener">
+INSTAGRAM · EHSAN BAOJ
+</a>
+
+</div>
+
 </section>
 
-<section id="contact" class="contact">
-  <h2 class="section-title">در ارتباط باشیم</h2>
-  <p class="section-sub">FOLLOW THE JOURNEY</p>
-  <a href="https://instagram.com/ehsan_baoj" target="_blank">INSTAGRAM @EHSAN_BAOJ</a>
-</section>
+</main>
 
 <footer>
-  EHSAN BAOJ © 2026 — ALL RIGHTS RESERVED
+<span>EHSAN BAOJ © 2026</span>
+<span>OFFICIAL ARTIST WEBSITE</span>
 </footer>
 
 </body>
